@@ -89,6 +89,10 @@
         }
         .card-elevate:hover { transform: translateY(-6px); box-shadow: 0 12px 40px -8px rgba(0,51,102,0.18); }
         .card-elevate:hover::before { transform: scaleX(1); }
+        /* CTA-ссылка и заголовки карточек выровнены по единой базовой линии */
+        .card-elevate h3, .card-elevate h4 { min-height: 2.6em; display: flex; align-items: flex-start; }
+        .card-elevate > span { margin-top: auto; }
+        .card-elevate > p { margin-bottom: 16px; }
         @media (prefers-reduced-motion: reduce) {
             .marquee-content { animation: none !important; }
             .animate-floaty, .animate-floaty-slow { animation: none !important; }
@@ -289,7 +293,26 @@
             visibility: visible;
             transform: translateY(0);
         }
-        /* === END Mobile sticky CTA === */    </style>
+        /* === END Mobile sticky CTA === */
+
+        /* === Финальная полировка: единая колонка, базовая линия CTA, контраст === */
+        .hero-copy { display: flex; flex-direction: column; }
+        .hero-copy .hero-cta { margin-top: 0; }
+        .hero-aside { display: flex; flex-direction: column; }
+        .hero-aside figure { flex: 0 0 auto; display: flex; flex-direction: column; }
+        .hero-aside figure > a:last-child { margin-top: auto; }
+        .hero-aside figure { box-shadow: 0 24px 48px -24px rgba(0,0,0,0.55); }
+
+        .cards-row > *, .why-row > * { display: flex; flex-direction: column; height: 100%; }
+        .cards-row > * > span:last-child { margin-top: auto; }
+
+        .stats-label { color: #e8f1fa !important; font-size: 12.5px !important; letter-spacing: .09em; font-weight: 600; opacity: 1 !important; }
+        .eyebrow-pill { background: #e3edf9 !important; color: #24548c !important; }
+        /* hero-карточка: контент без провиса, CTA на одной линии с левыми кнопками */
+        .hero-aside figure { justify-content: flex-start; }
+        .hero-aside figure ul { flex: 0 0 auto; }
+        .hero-aside figure > a:last-child { margin-top: 20px; }
+    </style>
     <link rel="stylesheet" href="theme.css">
 </head>
 <body class="font-sans text-gray-800 bg-gray-50 overflow-x-hidden">
@@ -301,41 +324,76 @@
             <div class="blob w-96 h-96 bottom-0 -left-24 bg-brand-cyan/30 animate-floaty-slow"></div>
             <div class="blob w-56 h-56 top-1/3 left-1/3 bg-yellow-400/20 animate-floaty-slow"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 md:pt-12 pb-4 relative z-10">
-                <div class="max-w-3xl gs-reveal">
-                    <div class="text-brand-accent text-sm font-bold uppercase tracking-wider mb-5 border-l-2 border-brand-accent pl-3">
-                        Инженерное образование в России — набор открыт
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+                    <div class="lg:col-span-7 gs-reveal hero-copy">
+                        <div class="text-brand-accent text-sm font-bold uppercase tracking-wider mb-5 border-l-2 border-brand-accent pl-3">
+                            Инженерное образование в России — набор открыт
+                        </div>
+                        <h1 class="font-serif font-bold text-white leading-[1.08] tracking-tight mb-6 text-balance" style="font-size: clamp(2.4rem, 4.4vw, 4.1rem);">
+                            Твое техническое будущее <br><span class="text-brand-accent">начинается в БГТУ</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl leading-relaxed font-light">
+                            Получи востребованную профессию в сфере IT, машиностроения или энергетики. Брянск — комфортный и недорогой город для учебы.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="contacts.html" class="btn-shimmer flex items-center justify-center gap-2 w-full sm:w-auto bg-brand-accent !text-brand-blue px-8 py-4 rounded-xl font-bold text-lg hover:bg-yellow-400 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.25)]">
+                                <span>Как поступить?</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="programs.html" class="flex items-center justify-center w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg !text-white bg-white/15 backdrop-blur-md border border-white/50 hover:bg-white/25 hover:border-white transition-all">
+                                <span>Программы</span>
+                            </a>
+                        </div>
                     </div>
-                    <h1 class="font-serif font-bold text-white leading-[1.1] tracking-tight mb-6 text-balance" style="font-size: clamp(2.5rem, 5.2vw, 4.5rem);">
-                        Твое техническое будущее <br><span class="text-brand-accent">начинается в БГТУ</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl leading-relaxed font-light">
-                        Получи востребованную профессию в сфере IT, машиностроения или энергетики. Брянск — комфортный и недорогой город для учебы.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="contacts.html" class="btn-shimmer flex items-center justify-center gap-2 w-full sm:w-auto bg-brand-accent !text-brand-blue px-8 py-4 rounded-xl font-bold text-lg hover:bg-yellow-400 transition-all shadow-[0_10px_30px_rgba(234,179,8,0.4)]">
-                            <span>Как поступить?</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                        <a href="programs.html" class="flex items-center justify-center w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg !text-white bg-white/10 backdrop-blur-md border border-white/25 hover:bg-white/20 hover:border-brand-cyan/60 transition-all">
-                            <span>Программы</span>
-                        </a>
+                    <div class="lg:col-span-5 gs-reveal hero-aside">
+                        <figure class="relative rounded-2xl overflow-hidden border border-white/20 bg-brand-deep p-7">
+                            <div class="flex items-center gap-4 pb-6 mb-6 border-b border-white/15">
+                                <img src="images/bgtu-logo.svg" alt="Логотип БГТУ" width="52" height="52" class="w-13 h-13 shrink-0" loading="eager">
+                                <div>
+                                    <div class="text-white font-serif font-bold text-xl leading-tight">БГТУ</div>
+                                    <div class="text-blue-200/90 text-xs uppercase tracking-wider">Брянск · с 1929 года</div>
+                                </div>
+                            </div>
+                            <ul class="space-y-4 text-white">
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-calendar-check text-brand-accent mt-1" aria-hidden="true"></i>
+                                    <span class="text-sm leading-snug">Приём документов: <strong class="font-semibold">20 июня — 25 августа</strong></span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-bed text-brand-accent mt-1" aria-hidden="true"></i>
+                                    <span class="text-sm leading-snug">Гарантированное место в общежитии на кампусе</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-passport text-brand-accent mt-1" aria-hidden="true"></i>
+                                    <span class="text-sm leading-snug">Приглашение и визовая поддержка до приезда</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-language text-brand-accent mt-1" aria-hidden="true"></i>
+                                    <span class="text-sm leading-snug">Год русского языка перед основным курсом</span>
+                                </li>
+                            </ul>
+                            <a href="admission-steps.html" class="mt-7 flex items-center justify-center gap-2 w-full px-6 py-3 rounded-lg font-bold !text-brand-blue bg-brand-accent hover:bg-yellow-400 transition-colors">
+                                <span>Порядок поступления</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </figure>
                     </div>
                 </div>
             </div>
             
-            <div class="w-full bg-brand-blue/80 border-t border-white/10 backdrop-blur-sm py-3 mb-0 relative z-10 mt-3">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-around items-center text-center">
-                    <div class="text-white">
-                        <div class="font-bold text-2xl text-amber-300 mb-1">1929</div>
-                        <div class="text-xs md:text-sm uppercase tracking-wider text-blue-200/90 leading-tight">Год основания</div>
+            <div class="w-full bg-brand-deep/85 border-t border-white/15 backdrop-blur-sm py-4 mb-0 relative z-10 mt-6">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-around gap-y-4 items-center text-center">
+                    <div>
+                        <div class="font-bold text-2xl text-white mb-1" style="font-variant-numeric: tabular-nums;">1929</div>
+                        <div class="stats-label text-xs md:text-sm uppercase tracking-wider leading-tight">Год основания</div>
                     </div>
-                    <div class="text-white">
-                        <div class="font-bold text-2xl text-brand-cyan mb-1">~10,000</div>
-                        <div class="text-xs md:text-sm uppercase tracking-wider text-blue-200/90 leading-tight">Студентов</div>
+                    <div>
+                        <div class="font-bold text-2xl text-white mb-1" style="font-variant-numeric: tabular-nums;">10&nbsp;000</div>
+                        <div class="stats-label text-xs md:text-sm uppercase tracking-wider leading-tight">Студентов</div>
                     </div>
-                    <div class="text-white">
-                        <div class="font-bold text-2xl text-brand-green mb-1">100%</div>
-                        <div class="text-xs md:text-sm uppercase tracking-wider text-blue-200/90 leading-tight">Помощь с визой</div>
+                    <div>
+                        <div class="font-bold text-2xl text-white mb-1" style="font-variant-numeric: tabular-nums;">100%</div>
+                        <div class="stats-label text-xs md:text-sm uppercase tracking-wider leading-tight">Помощь с визой</div>
                     </div>
                 </div>
             </div>
@@ -343,41 +401,41 @@
 
         <section class="py-12 bg-white relative z-20 border-b border-gray-100">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <a href="russian-courses.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white block">
-                        <div class="w-12 h-12 bg-brand-cyan/10 !text-brand-cyan rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-cyan group-hover:!text-white transition-colors">
+                <div class="cards-row grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <a href="russian-courses.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white flex flex-col h-full">
+                        <div class="w-12 h-12 bg-brand-blue/10 !text-brand-blue rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:!text-white transition-colors">
                             <i class="fas fa-language text-xl"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-2 text-brand-blue">Учить русский язык</h3>
                         <p class="text-sm text-gray-600 mb-4">Курсы дополнительного обучения «Русский язык» для иностранцев. 12 месяцев интенсива.</p>
-                        <span class="text-brand-cyan text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Читать <i class="fas fa-angle-right"></i></span>
+                        <span class="text-brand-blue text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Читать <i class="fas fa-arrow-right"></i></span>
                     </a>
                     
-                    <a href="campus.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white block" style="transition-delay: 100ms;">
-                        <div class="w-12 h-12 bg-brand-teal/10 !text-brand-teal rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-teal group-hover:!text-white transition-colors">
+                    <a href="campus.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white flex flex-col h-full" style="transition-delay: 100ms;">
+                        <div class="w-12 h-12 bg-brand-blue/10 !text-brand-blue rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:!text-white transition-colors">
                             <i class="fas fa-bed text-xl"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-2 text-brand-blue">Жизнь в Брянске</h3>
                         <p class="text-sm text-gray-600 mb-4">Общежитие БГТУ, цены на еду, безопасность и инфраструктура.</p>
-                        <span class="text-brand-teal text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Читать <i class="fas fa-angle-right"></i></span>
+                        <span class="text-brand-blue text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Читать <i class="fas fa-arrow-right"></i></span>
                     </a>
 
-                    <a href="visa-process.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white block" style="transition-delay: 200ms;">
-                        <div class="w-12 h-12 bg-brand-accent/15 !text-brand-accent-dark rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-accent group-hover:!text-brand-blue transition-colors">
+                    <a href="visa-process.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white flex flex-col h-full" style="transition-delay: 200ms;">
+                        <div class="w-12 h-12 bg-brand-accent/15 !text-brand-accent-dark rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:!text-white transition-colors">
                             <i class="fas fa-passport text-xl"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-2 text-brand-blue">Виза и документы</h3>
                         <p class="text-sm text-gray-600 mb-4">Как получить приглашение, правила миграционного учета в РФ.</p>
-                        <span class="text-brand-accent-dark text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Узнать <i class="fas fa-angle-right"></i></span>
+                        <span class="text-brand-blue text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Узнать <i class="fas fa-arrow-right"></i></span>
                     </a>
 
-                    <a href="history.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white block" style="transition-delay: 300ms;">
-                        <div class="w-12 h-12 bg-brand-violet/10 !text-brand-violet rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-violet group-hover:!text-white transition-colors">
+                    <a href="history.html" class="gs-reveal card-elevate cursor-pointer group p-6 border border-gray-200 rounded-xl bg-white flex flex-col h-full" style="transition-delay: 300ms;">
+                        <div class="w-12 h-12 bg-brand-blue/10 !text-brand-blue rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-blue group-hover:!text-white transition-colors">
                             <i class="fas fa-landmark text-xl"></i>
                         </div>
                         <h3 class="font-bold text-lg mb-2 text-brand-blue">История БГТУ</h3>
                         <p class="text-sm text-gray-600 mb-4">Узнайте о богатом инженерном наследии нашего университета с 1929 года.</p>
-                        <span class="text-brand-violet text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Изучить <i class="fas fa-angle-right"></i></span>
+                        <span class="text-brand-blue text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Изучить <i class="fas fa-arrow-right"></i></span>
                     </a>
                 </div>
             </div>
@@ -387,16 +445,16 @@
             <div class="blob w-72 h-72 -top-16 -left-20 bg-brand-cyan/10 animate-floaty-slow"></div>
              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="text-center mb-16 gs-reveal">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-cyan/10 text-brand-cyan font-bold tracking-wider uppercase text-xs md:text-sm mb-4">
-                        <i class="fas fa-star text-[10px]"></i> Почему БГТУ <i class="fas fa-star text-[10px]"></i>
+                    <div class="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-semibold tracking-wider uppercase text-xs md:text-sm mb-4">
+                        Почему БГТУ
                     </div>
                     <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue mb-4 text-balance">Почему выбирают БГТУ?</h2>
                     <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">Качественное фундаментальное образование по доступным ценам в самом центре Европейской части России.</p>
                 </div>
 
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="why-row grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                     <div class="bg-white p-6 rounded-xl shadow-card border border-gray-100 card-elevate gs-reveal">
-                        <div class="w-14 h-14 bg-brand-cyan/10 !text-brand-cyan rounded-lg flex items-center justify-center mb-4">
+                        <div class="w-14 h-14 bg-brand-blue/10 !text-brand-blue rounded-lg flex items-center justify-center mb-4">
                             <i class="fas fa-microchip text-2xl"></i>
                         </div>
                         <h4 class="font-bold text-brand-blue mb-2 text-lg">Сильная техническая база</h4>
@@ -417,7 +475,7 @@
                         <p class="text-sm text-gray-600 leading-relaxed">Центр международного сотрудничества решает все вопросы: от встречи на вокзале до постановки на учет и заселения в общежитие.</p>
                     </div>
                     <div class="bg-white p-6 rounded-xl shadow-card border border-gray-100 card-elevate gs-reveal" style="transition-delay: 300ms;">
-                        <div class="w-14 h-14 bg-brand-violet/10 !text-brand-violet rounded-lg flex items-center justify-center mb-4">
+                        <div class="w-14 h-14 bg-brand-blue/10 !text-brand-blue rounded-lg flex items-center justify-center mb-4">
                             <i class="fas fa-city text-2xl"></i>
                         </div>
                         <h4 class="font-bold text-brand-blue mb-2 text-lg">Спокойный город</h4>
@@ -432,7 +490,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="flex flex-col md:flex-row gap-12 items-center">
                     <div class="md:w-1/2 gs-reveal">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-teal/10 text-brand-teal font-bold tracking-wider uppercase text-xs md:text-sm mb-4">
+                        <div class="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-semibold tracking-wider uppercase text-xs md:text-sm mb-4">
                             <i class="fas fa-shield-alt text-[10px]"></i> Легальность и безопасность
                         </div>
                         <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue mb-6 text-balance">Бюрократия — наша забота</h2>
@@ -440,14 +498,14 @@
                         
                         <ul class="space-y-4 mb-8">
                             <li class="flex items-start gap-3">
-                                <span class="w-8 h-8 shrink-0 bg-brand-teal/10 !text-brand-teal rounded-full flex items-center justify-center"><i class="fas fa-check text-sm"></i></span>
+                                <span class="w-8 h-8 shrink-0 bg-brand-blue/10 !text-brand-blue rounded-full flex items-center justify-center"><i class="fas fa-check text-sm"></i></span>
                                 <div>
                                     <strong class="block text-gray-800">Приглашение на учебу</strong>
                                     <span class="text-sm text-gray-600">Делаем официальный запрос в МВД РФ для учебной визы.</span>
                                 </div>
                             </li>
                             <li class="flex items-start gap-3">
-                                <span class="w-8 h-8 shrink-0 bg-brand-teal/10 !text-brand-teal rounded-full flex items-center justify-center"><i class="fas fa-check text-sm"></i></span>
+                                <span class="w-8 h-8 shrink-0 bg-brand-blue/10 !text-brand-blue rounded-full flex items-center justify-center"><i class="fas fa-check text-sm"></i></span>
                                 <div>
                                     <strong class="block text-gray-800">Миграционный учет</strong>
                                     <span class="text-sm text-gray-600">В первые дни по приезде мы ставим вас на учет по адресу общежития.</span>
@@ -456,23 +514,23 @@
                         </ul>
                         <a href="visa-process.html" class="inline-block mt-4 !text-brand-blue font-bold border-b-2 border-brand-teal pb-1 hover:!text-brand-teal transition-colors">Подробнее о правилах въезда <i class="fas fa-arrow-right text-sm ml-1"></i></a>
                     </div>
-                    <div class="md:w-1/2 relative gs-reveal">
-                        <div class="absolute -inset-4 bg-gradient-to-br from-brand-teal/20 to-brand-cyan/20 transform rotate-3 rounded-lg z-0"></div>
-                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="Documents" class="w-full h-auto rounded-xl shadow-lg relative z-10">
+                    <div class="md:w-1/2 relative gs-reveal overflow-hidden rounded-xl">
+                        <div class="absolute -inset-2 bg-gradient-to-br from-brand-teal/15 to-brand-cyan/15 rotate-2 rounded-xl z-0"></div>
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="Иностранный студент оформляет документы" class="w-full h-auto rounded-xl shadow-lg relative z-10" loading="lazy">
                     </div>
                 </div>
             </div>
         </section>
 
         <section class="py-16 md:py-24 bg-white relative overflow-hidden flex flex-col">
-            <div class="absolute right-0 top-0 opacity-[0.06] pointer-events-none text-brand-coral">
-                <i class="fas fa-quote-right text-9xl"></i>
+            <div class="absolute right-6 top-2 opacity-[0.06] pointer-events-none text-brand-coral leading-none select-none" aria-hidden="true">
+                <i class="fas fa-quote-right text-[6rem]"></i>
             </div>
             
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-12 w-full">
                 <div class="flex flex-col md:flex-row justify-between items-end gap-6 gs-reveal">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-coral/10 text-brand-coral font-bold tracking-wider uppercase text-xs md:text-sm mb-4">
+                        <div class="eyebrow-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-semibold tracking-wider uppercase text-xs md:text-sm mb-4">
                             <i class="fas fa-heart text-[10px]"></i> Отзывы студентов
                         </div>
                         <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-blue text-balance">Голоса нашего сообщества</h2>
@@ -622,7 +680,7 @@
     <script src="footer.js?v=3" charset="UTF-8"></script>
 
     <div class="md:hidden fixed bottom-4 left-4 right-4 z-40 mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true">
-        <a href="contacts.html" class="block w-full bg-brand-accent !text-brand-blue text-center py-4 rounded font-bold shadow-[0_10px_25px_rgba(234,179,8,0.5)] border border-yellow-500">
+        <a href="contacts.html" class="block w-full bg-brand-accent !text-brand-blue text-center py-4 rounded font-bold shadow-[0_8px_20px_rgba(0,0,0,0.18)]">
             <span>Узнать как поступить</span>
         </a>
     </div>
